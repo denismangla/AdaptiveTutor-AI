@@ -1,0 +1,806 @@
+{
+  "program": {
+    "summary": "Build the foundation for reasoning about data structures, control flow, and debugging habits.",
+    "difficulty": "Beginner \u2192 Intermediate",
+    "prerequisites": [
+      "Basic syntax",
+      "Variables",
+      "Conditional logic"
+    ],
+    "learning_objectives": [
+      "Recognize what each core data structure does.",
+      "Explain how operations change behavior and state.",
+      "Apply the structure in simple scenarios.",
+      "Debug common mistakes by tracing state changes."
+    ],
+    "topics": [
+      {
+        "id": "arrays",
+        "name": "Arrays",
+        "difficulty": "Beginner",
+        "summary": "Indexed collections that store values in contiguous order.",
+        "examples": [
+          "scores = [10, 20, 30]",
+          "names[0] returns the first item"
+        ],
+        "levels": {
+          "Recognition": [
+            {
+              "concept": "Array definition",
+              "focus": "Recognize the purpose of an array.",
+              "key_points": [
+                "ordered collection",
+                "index-based access",
+                "usually same-type values"
+              ],
+              "misconceptions": [
+                "arrays are unordered",
+                "arrays have no indexes"
+              ],
+              "examples": [
+                "scores = [10, 20, 30]"
+              ]
+            },
+            {
+              "concept": "Indexing basics",
+              "focus": "Recognize how positions map to elements.",
+              "key_points": [
+                "first position is often index 0",
+                "indexes pick specific items"
+              ],
+              "misconceptions": [
+                "index 1 is always the first item"
+              ],
+              "examples": [
+                "names[0] returns the first name"
+              ]
+            }
+          ],
+          "Understanding": [
+            {
+              "concept": "Traversal",
+              "focus": "Explain how to visit each element in order.",
+              "key_points": [
+                "loop through values",
+                "read items sequentially"
+              ],
+              "misconceptions": [
+                "traversal automatically changes the array"
+              ],
+              "examples": [
+                "for value in arr: ..."
+              ]
+            },
+            {
+              "concept": "Update and access",
+              "focus": "Explain reading and writing by index.",
+              "key_points": [
+                "read via index",
+                "write via index"
+              ],
+              "misconceptions": [
+                "updating one element changes all elements"
+              ],
+              "examples": [
+                "arr[2] = 99"
+              ]
+            }
+          ],
+          "Application": [
+            {
+              "concept": "Insert and remove patterns",
+              "focus": "Apply array operations in a routine task.",
+              "key_points": [
+                "shift elements",
+                "maintain order",
+                "handle size changes"
+              ],
+              "misconceptions": [
+                "insertion is always O(1)"
+              ],
+              "examples": [
+                "insert a new score at position 2"
+              ]
+            },
+            {
+              "concept": "Array-based problem solving",
+              "focus": "Use arrays to solve a small problem.",
+              "key_points": [
+                "scan once",
+                "store results",
+                "track values"
+              ],
+              "misconceptions": [
+                "a problem must use recursion"
+              ],
+              "examples": [
+                "find the maximum value"
+              ]
+            }
+          ],
+          "Debugging": [
+            {
+              "concept": "Bounds errors",
+              "focus": "Diagnose index range mistakes.",
+              "key_points": [
+                "check array length",
+                "avoid invalid indices"
+              ],
+              "misconceptions": [
+                "length equals the last valid index"
+              ],
+              "examples": [
+                "arr[len(arr)] is out of range"
+              ]
+            },
+            {
+              "concept": "Off-by-one mistakes",
+              "focus": "Find logic errors caused by loop boundaries.",
+              "key_points": [
+                "watch start/end conditions",
+                "test edge cases"
+              ],
+              "misconceptions": [
+                "loop limits do not affect correctness"
+              ],
+              "examples": [
+                "for i in range(len(arr) - 1): ..."
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack",
+        "name": "Stack",
+        "difficulty": "Beginner",
+        "summary": "Last-In, First-Out structure used for nested operations.",
+        "examples": [
+          "Browser back button",
+          "Undo in editors"
+        ],
+        "levels": {
+          "Recognition": [
+            {
+              "concept": "Stack definition",
+              "focus": "Recognize stack behavior.",
+              "key_points": [
+                "LIFO",
+                "push and pop",
+                "top element"
+              ],
+              "misconceptions": [
+                "stacks behave like queues"
+              ],
+              "examples": [
+                "browser back button"
+              ]
+            },
+            {
+              "concept": "Basic operations",
+              "focus": "Recognize push, pop, and peek.",
+              "key_points": [
+                "push adds",
+                "pop removes",
+                "peek inspects"
+              ],
+              "misconceptions": [
+                "pop only reads without removing"
+              ],
+              "examples": [
+                "push(5) then pop()"
+              ]
+            }
+          ],
+          "Understanding": [
+            {
+              "concept": "Operation effects",
+              "focus": "Explain what each stack operation changes.",
+              "key_points": [
+                "top changes",
+                "size changes",
+                "last value removed first"
+              ],
+              "misconceptions": [
+                "bottom item is removed first"
+              ],
+              "examples": [
+                "push A, push B, pop => B"
+              ]
+            },
+            {
+              "concept": "Common uses",
+              "focus": "Explain where stacks are useful.",
+              "key_points": [
+                "function calls",
+                "undo",
+                "expression handling"
+              ],
+              "misconceptions": [
+                "stacks only appear in textbooks"
+              ],
+              "examples": [
+                "undo in editors"
+              ]
+            }
+          ],
+          "Application": [
+            {
+              "concept": "Simulate a stack",
+              "focus": "Apply stack behavior to a sequence of actions.",
+              "key_points": [
+                "track order",
+                "apply LIFO",
+                "update top"
+              ],
+              "misconceptions": [
+                "push and pop can be applied in any order"
+              ],
+              "examples": [
+                "push 1, push 2, pop => 2"
+              ]
+            },
+            {
+              "concept": "Matching parentheses",
+              "focus": "Use a stack to reason about balancing.",
+              "key_points": [
+                "open and close symbols",
+                "track nesting",
+                "validate order"
+              ],
+              "misconceptions": [
+                "only the number of brackets matters"
+              ],
+              "examples": [
+                "(a + b) * (c + d)"
+              ]
+            }
+          ],
+          "Debugging": [
+            {
+              "concept": "Underflow detection",
+              "focus": "Diagnose popping from an empty stack.",
+              "key_points": [
+                "check empty state",
+                "guard before pop"
+              ],
+              "misconceptions": [
+                "pop always succeeds"
+              ],
+              "examples": [
+                "avoid pop when stack is empty"
+              ]
+            },
+            {
+              "concept": "Wrong-top errors",
+              "focus": "Detect mistakes in top access or update logic.",
+              "key_points": [
+                "peek before remove",
+                "respect top pointer"
+              ],
+              "misconceptions": [
+                "top can be read after removal with no issue"
+              ],
+              "examples": [
+                "use peek before pop when debugging order"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "queue",
+        "name": "Queue",
+        "difficulty": "Intermediate",
+        "summary": "First-In, First-Out structure for orderly processing.",
+        "examples": [
+          "ticket line",
+          "print jobs"
+        ],
+        "levels": {
+          "Recognition": [
+            {
+              "concept": "Queue definition",
+              "focus": "Recognize FIFO behavior.",
+              "key_points": [
+                "first in, first out",
+                "front and rear"
+              ],
+              "misconceptions": [
+                "queues remove the newest item first"
+              ],
+              "examples": [
+                "ticket line"
+              ]
+            },
+            {
+              "concept": "Queue operations",
+              "focus": "Recognize enqueue and dequeue.",
+              "key_points": [
+                "enqueue adds",
+                "dequeue removes",
+                "front is next"
+              ],
+              "misconceptions": [
+                "enqueue removes items"
+              ],
+              "examples": [
+                "enqueue A, enqueue B, dequeue => A"
+              ]
+            }
+          ],
+          "Understanding": [
+            {
+              "concept": "Processing order",
+              "focus": "Explain why FIFO matters.",
+              "key_points": [
+                "fair ordering",
+                "stable processing",
+                "front-first logic"
+              ],
+              "misconceptions": [
+                "order does not affect output"
+              ],
+              "examples": [
+                "print jobs are handled in arrival order"
+              ]
+            },
+            {
+              "concept": "Real-world use cases",
+              "focus": "Explain where queues appear in systems.",
+              "key_points": [
+                "scheduling",
+                "buffers",
+                "task pipelines"
+              ],
+              "misconceptions": [
+                "queues are only academic"
+              ],
+              "examples": [
+                "CPU task queue"
+              ]
+            }
+          ],
+          "Application": [
+            {
+              "concept": "Simulate a queue",
+              "focus": "Apply FIFO behavior to a sequence of actions.",
+              "key_points": [
+                "track front",
+                "remove oldest",
+                "add new items at rear"
+              ],
+              "misconceptions": [
+                "newest item should leave first"
+              ],
+              "examples": [
+                "enqueue 1, enqueue 2, dequeue => 1"
+              ]
+            },
+            {
+              "concept": "Buffering tasks",
+              "focus": "Use a queue to reason about work buffering.",
+              "key_points": [
+                "store pending work",
+                "process in order",
+                "avoid starvation"
+              ],
+              "misconceptions": [
+                "buffering means random access"
+              ],
+              "examples": [
+                "video streaming buffer"
+              ]
+            }
+          ],
+          "Debugging": [
+            {
+              "concept": "Empty queue errors",
+              "focus": "Identify mistakes caused by removing from an empty queue.",
+              "key_points": [
+                "check emptiness",
+                "guard dequeue"
+              ],
+              "misconceptions": [
+                "dequeue always succeeds"
+              ],
+              "examples": [
+                "return safely when queue is empty"
+              ]
+            },
+            {
+              "concept": "Front/rear confusion",
+              "focus": "Trace errors in front and rear pointer updates.",
+              "key_points": [
+                "front stays oldest",
+                "rear receives new items"
+              ],
+              "misconceptions": [
+                "front and rear are interchangeable"
+              ],
+              "examples": [
+                "update rear on enqueue"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "linked-list",
+        "name": "Linked List",
+        "difficulty": "Intermediate",
+        "summary": "Nodes connected by references, enabling flexible insertion and removal.",
+        "examples": [
+          "node -> node -> node",
+          "next pointers"
+        ],
+        "levels": {
+          "Recognition": [
+            {
+              "concept": "Linked list definition",
+              "focus": "Recognize the node-and-link structure.",
+              "key_points": [
+                "nodes",
+                "references",
+                "next pointer"
+              ],
+              "misconceptions": [
+                "nodes are stored contiguously"
+              ],
+              "examples": [
+                "node -> node -> node"
+              ]
+            },
+            {
+              "concept": "Head and tail",
+              "focus": "Recognize the entry and end points.",
+              "key_points": [
+                "head starts the list",
+                "tail ends the list"
+              ],
+              "misconceptions": [
+                "any node can always be reached instantly"
+              ],
+              "examples": [
+                "head points to the first node"
+              ]
+            }
+          ],
+          "Understanding": [
+            {
+              "concept": "Traversal in linked lists",
+              "focus": "Explain how nodes are visited one by one.",
+              "key_points": [
+                "follow next pointers",
+                "stop at null"
+              ],
+              "misconceptions": [
+                "you can jump to an index directly"
+              ],
+              "examples": [
+                "walk from head to tail"
+              ]
+            },
+            {
+              "concept": "Insertion behavior",
+              "focus": "Explain why insertion can be efficient.",
+              "key_points": [
+                "reconnect pointers",
+                "no shifting of elements"
+              ],
+              "misconceptions": [
+                "insertion always requires moving all nodes"
+              ],
+              "examples": [
+                "insert after a known node"
+              ]
+            }
+          ],
+          "Application": [
+            {
+              "concept": "Insert and delete nodes",
+              "focus": "Apply pointer changes to mutate a list.",
+              "key_points": [
+                "update next references",
+                "preserve chain integrity"
+              ],
+              "misconceptions": [
+                "changing one link never affects the rest"
+              ],
+              "examples": [
+                "remove the second node"
+              ]
+            },
+            {
+              "concept": "Use cases for linked lists",
+              "focus": "Use linked lists in a realistic scenario.",
+              "key_points": [
+                "dynamic growth",
+                "easy insertion",
+                "reference-based structure"
+              ],
+              "misconceptions": [
+                "linked lists are always faster than arrays"
+              ],
+              "examples": [
+                "playlist nodes"
+              ]
+            }
+          ],
+          "Debugging": [
+            {
+              "concept": "Broken link errors",
+              "focus": "Detect mistakes that disconnect the list.",
+              "key_points": [
+                "preserve next references",
+                "avoid losing nodes"
+              ],
+              "misconceptions": [
+                "a node can be removed without rewiring pointers"
+              ],
+              "examples": [
+                "store next before rewiring"
+              ]
+            },
+            {
+              "concept": "Null pointer mistakes",
+              "focus": "Diagnose unsafe access to empty links.",
+              "key_points": [
+                "check for null",
+                "guard traversal steps"
+              ],
+              "misconceptions": [
+                "next always exists"
+              ],
+              "examples": [
+                "if node is None: stop"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "students": {
+    "stu_73e4c7f70ca2": {
+      "id": "stu_73e4c7f70ca2",
+      "name": "Denis Mangla",
+      "email": "denis@gmail.com",
+      "password_hash": "79aef731091472c4395b63b32b2c00c919b9d9538dc1c990381cc8c4609fe9f8",
+      "created_at": "2026-06-13T06:00:00.474230+00:00",
+      "topic_mastery": {
+        "arrays": {
+          "Recognition": 31.0,
+          "Understanding": 29.68,
+          "Application": 19.68,
+          "Debugging": 14.68
+        },
+        "stack": {
+          "Recognition": 35.0,
+          "Understanding": 30.0,
+          "Application": 20.0,
+          "Debugging": 15.0
+        },
+        "queue": {
+          "Recognition": 35.0,
+          "Understanding": 30.0,
+          "Application": 20.0,
+          "Debugging": 15.0
+        },
+        "linked-list": {
+          "Recognition": 35.0,
+          "Understanding": 30.0,
+          "Application": 20.0,
+          "Debugging": 15.0
+        }
+      },
+      "session_count": 1,
+      "current_topic": "arrays",
+      "session_history": [
+        {
+          "session_id": "sess_f47ba8fe7164",
+          "topic_id": "arrays",
+          "started_at": "2026-06-13T06:00:18.143999+00:00"
+        }
+      ],
+      "question_history": [],
+      "attempt_history": [
+        {
+          "attempt_id": "att_f82925f0e6de",
+          "timestamp": "2026-06-13T06:00:34.509611+00:00",
+          "student_id": "stu_73e4c7f70ca2",
+          "session_id": "sess_f47ba8fe7164",
+          "topic_id": "arrays",
+          "topic_name": "Arrays",
+          "question_id": "q-3e99d5464b3c85f46ee0a3eaa7364af1cf00e09e999cdd1a27b53b88a312e803-0",
+          "question_hash": "638734ca5c5c33535a6a83b586e16fad1b1a13c2841c099546421b224501142f",
+          "question_type": "mcq",
+          "cognitive_level": "Recognition",
+          "concept_name": "Array definition",
+          "prompt": "Which option best describes Array definition in the context of Arrays?",
+          "user_answer": "Array definition is only used when the answer is unknown.",
+          "correct_answer": "ordered collection",
+          "correct": false,
+          "score": 0.0,
+          "inferred_confidence": "Medium",
+          "response_time_seconds": 16.0,
+          "hint_used": false,
+          "retry_count": 0,
+          "mastery_after": {
+            "Recognition": 31.0,
+            "Understanding": 29.7,
+            "Application": 19.7,
+            "Debugging": 14.7
+          }
+        }
+      ],
+      "login_count": 0
+    }
+  },
+  "sessions": {
+    "sess_f47ba8fe7164": {
+      "session_id": "sess_f47ba8fe7164",
+      "student_id": "stu_73e4c7f70ca2",
+      "topic_id": "arrays",
+      "topic_name": "Arrays",
+      "current_level": "Recognition",
+      "current_concept_index": 0,
+      "turn_index": 1,
+      "completed": false,
+      "created_at": "2026-06-13T06:00:18.142998+00:00",
+      "question_history": [
+        {
+          "question_hash": "638734ca5c5c33535a6a83b586e16fad1b1a13c2841c099546421b224501142f",
+          "topic_id": "arrays",
+          "concept_name": "Array definition",
+          "cognitive_level": "Recognition",
+          "question_type": "mcq",
+          "prompt": "Which option best describes Array definition in the context of Arrays?",
+          "options": [
+            "Arrays never uses Array definition.",
+            "Array definition is only used when the answer is unknown.",
+            "ordered collection",
+            "arrays are unordered"
+          ],
+          "created_at": "2026-06-13T06:00:18.155513+00:00"
+        },
+        {
+          "question_hash": "8a235789c15d81524bcd9a12c782915706f54fd7c0c4906341ad15d9dcfc96b0",
+          "topic_id": "arrays",
+          "concept_name": "Array definition",
+          "cognitive_level": "Recognition",
+          "question_type": "true_false",
+          "prompt": "True or False: Array definition is essential in Arrays.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "created_at": "2026-06-13T06:00:34.540735+00:00"
+        }
+      ],
+      "last_question": {
+        "id": "q-24211005ba973b357a1a44073a326e33d2506577f802a0e5427498ada8b03595-0",
+        "topic_id": "arrays",
+        "topic_name": "Arrays",
+        "concept_name": "Array definition",
+        "cognitive_level": "Recognition",
+        "question_type": "true_false",
+        "difficulty": "Beginner",
+        "prompt": "True or False: Array definition is essential in Arrays.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "distractors": [
+          "False"
+        ],
+        "hint": "Check whether the statement matches the function of Array definition.",
+        "explanation": "Array definition belongs here because it supports Arrays.",
+        "example": "scores = [10, 20, 30]",
+        "rubric": [
+          "Identify whether Array definition fits Arrays"
+        ],
+        "created_at": "2026-06-13T06:00:34.540735+00:00",
+        "question_hash": "8a235789c15d81524bcd9a12c782915706f54fd7c0c4906341ad15d9dcfc96b0"
+      },
+      "hint_usage": 0,
+      "retry_count": 1,
+      "response_times": [
+        {
+          "confidence": "Medium",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "question_bank": {
+    "q-3e99d5464b3c85f46ee0a3eaa7364af1cf00e09e999cdd1a27b53b88a312e803-0": {
+      "id": "q-3e99d5464b3c85f46ee0a3eaa7364af1cf00e09e999cdd1a27b53b88a312e803-0",
+      "topic_id": "arrays",
+      "topic_name": "Arrays",
+      "concept_name": "Array definition",
+      "cognitive_level": "Recognition",
+      "question_type": "mcq",
+      "difficulty": "Beginner",
+      "prompt": "Which option best describes Array definition in the context of Arrays?",
+      "options": [
+        "Arrays never uses Array definition.",
+        "Array definition is only used when the answer is unknown.",
+        "ordered collection",
+        "arrays are unordered"
+      ],
+      "answer": "ordered collection",
+      "distractors": [
+        "Arrays never uses Array definition.",
+        "Array definition is only used when the answer is unknown.",
+        "arrays are unordered"
+      ],
+      "hint": "Focus on the core role of Array definition rather than the misleading wording.",
+      "explanation": "Array definition matters because it helps you reason about Arrays at the recognition level.",
+      "example": "scores = [10, 20, 30]",
+      "rubric": [
+        "Recognize Array definition",
+        "Choose the most accurate description"
+      ],
+      "created_at": "2026-06-13T06:00:18.155513+00:00",
+      "question_hash": "638734ca5c5c33535a6a83b586e16fad1b1a13c2841c099546421b224501142f"
+    },
+    "q-24211005ba973b357a1a44073a326e33d2506577f802a0e5427498ada8b03595-0": {
+      "id": "q-24211005ba973b357a1a44073a326e33d2506577f802a0e5427498ada8b03595-0",
+      "topic_id": "arrays",
+      "topic_name": "Arrays",
+      "concept_name": "Array definition",
+      "cognitive_level": "Recognition",
+      "question_type": "true_false",
+      "difficulty": "Beginner",
+      "prompt": "True or False: Array definition is essential in Arrays.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "distractors": [
+        "False"
+      ],
+      "hint": "Check whether the statement matches the function of Array definition.",
+      "explanation": "Array definition belongs here because it supports Arrays.",
+      "example": "scores = [10, 20, 30]",
+      "rubric": [
+        "Identify whether Array definition fits Arrays"
+      ],
+      "created_at": "2026-06-13T06:00:34.540735+00:00",
+      "question_hash": "8a235789c15d81524bcd9a12c782915706f54fd7c0c4906341ad15d9dcfc96b0"
+    }
+  },
+  "attempt_log": [
+    {
+      "attempt_id": "att_f82925f0e6de",
+      "timestamp": "2026-06-13T06:00:34.509611+00:00",
+      "student_id": "stu_73e4c7f70ca2",
+      "session_id": "sess_f47ba8fe7164",
+      "topic_id": "arrays",
+      "topic_name": "Arrays",
+      "question_id": "q-3e99d5464b3c85f46ee0a3eaa7364af1cf00e09e999cdd1a27b53b88a312e803-0",
+      "question_hash": "638734ca5c5c33535a6a83b586e16fad1b1a13c2841c099546421b224501142f",
+      "question_type": "mcq",
+      "cognitive_level": "Recognition",
+      "concept_name": "Array definition",
+      "prompt": "Which option best describes Array definition in the context of Arrays?",
+      "user_answer": "Array definition is only used when the answer is unknown.",
+      "correct_answer": "ordered collection",
+      "correct": false,
+      "score": 0.0,
+      "inferred_confidence": "Medium",
+      "response_time_seconds": 16.0,
+      "hint_used": false,
+      "retry_count": 0,
+      "mastery_after": {
+        "Recognition": 31.0,
+        "Understanding": 29.7,
+        "Application": 19.7,
+        "Debugging": 14.7
+      }
+    }
+  ]
+}
